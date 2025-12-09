@@ -1,20 +1,24 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
 
 export default function App() {
+  const [count, setCount] = useState(0);
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Text style={styles.text}>Om Ganeshaya Namaha! 🌟</Text>
+      <Text style={styles.text}>Count: {count}</Text>
+      <Button title="Increase Count" onPress={() => setCount(count + 1)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
+  container: { flex: 1, 
     justifyContent: 'center',
-  },
+     alignItems: 'center', 
+     backgroundColor: '#fff' },
+  text: { fontSize: 24, 
+    color: 'blue',
+     marginBottom: 10 },
 });
